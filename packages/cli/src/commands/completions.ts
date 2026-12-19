@@ -156,7 +156,7 @@ function generateFish(commandNames: readonly string[]): string {
   ];
 
   for (const cmd of commandNames) {
-    const desc = (COMMAND_DESCRIPTIONS[cmd] ?? `Run pactwright ${cmd}`).replace(/'/g, "\\'");
+    const desc = (COMMAND_DESCRIPTIONS[cmd] ?? `Run pactwright ${cmd}`).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
     lines.push(`complete -c pactwright -n '__fish_use_subcommand' -a '${cmd}' -d '${desc}'`);
   }
 
